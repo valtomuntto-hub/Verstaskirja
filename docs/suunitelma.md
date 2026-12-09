@@ -1,6 +1,39 @@
 Toimintalogiikka
 
 
+
+Idea
+
+Verstaskirja on puhelimella käytettävä työkirja (Kanban) huonekalujen kunnostusverstaalle Ideapinta yritykselle. Sovellukseen kirjataan asiakkaat ja heidän kunnostettavat huonekalunsa, ja jokaiselle työlle merkitään tila (arvio, jonossa, työn alla, valmis, noudettu) ja hinta-arvio. Sovelluksesta näkee yhdestä paikasta, mitä töitä on meneillään ja kenelle ne kuuluvat. Tieto ei ole silloin paperilapuissa tai muistin varassa.
+
+ Tekniikka
+
+Python (Flask-verkkosovelluskehys), HTML/CSS ja SQL (SQLite). Sovellus toimii selaimessa ja on suunniteltu puhelimelle. En ole käyttänyt Flaskia aiemmin, joten opettelen sen projektin aikana.
+
+Tietovarasto
+
+SQLite-tietokanta verstaskirja.db, jossa on taulut asiakkaille, töille ja tuntikirjauksille. Tiedoilla on selkeät suhteet (asiakas → työt → tunnit). Tietokanta pitää tiedon eheänä vierasavaimilla ja CHECK-ehdoilla, ja tiedot säilyvät uudelleenkäynnistyksen jälkeen. Tiedosto tai localStorage ei sovi, koska tietoja pitää hakea ja yhdistää ja koska sovellusta voi käyttää useammasta laitteesta ja paikasta.
+
+ 
+
+Toiminnot
+ Asiakkaan lisäys ja asiakaslista Must
+ Työn lisäys asiakkaalle (kuvaus, hinta-arvio, aikataulu, muistiinpanot)  Must 
+ Työn tilan vaihto Must 
+ Työlista tilan mukaan Must 
+ Muokkaus ja poisto  Should 
+ Tuntien kirjaus työlle Should 
+ Haku  Could 
+Käyttäjätarinat
+1.	Verstaan pitäjänä haluan lisätä uuden asiakkaan nimen ja yhteystiedot, jotta löydän ne myöhemmin.
+2.	Verstaan pitäjänä haluan kirjata asiakkaalle uuden työn (huonekalu, mitä tehdään, hinta-arvio, aikataulu), jotta tiedän mitä on sovittu.
+3.	Verstaan pitäjänä haluan vaihtaa työn tilaa yhdellä painalluksella puhelimella, jotta tilanne on aina ajan tasalla.
+4.	Verstaan pitäjänä haluan nähdä asiakkaan kaikki työt ja niiden tilat yhdeltä sivulta, jotta voin vastata asiakkaan kysymyksiin.
+5.	Verstaan pitäjänä haluan kirjata työhön käytetyt tunnit, jotta voin laskuttaa oikein.
+6.	Verstaan pitäjänä haluan ottaa puhelimella kuvan huonekalusta ennen ja jälkeen kunnostuksen, jotta voidaan näyttää asiakkaalle, mitä työssä tehtiin.
+
+
+
 Asiakkaan lisäys
 1.	Käyttäjä avaa asiakaslistan (/clients) ja painaa "+ Uusi asiakas".
 2.	Käyttäjä täyttää lomakkeen (/clients/new). Nimi on pakollinen.
