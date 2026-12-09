@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Asiakkaat</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <header>
+        <a href="/">Verstaskirja</a>
+    </header>
+
+    <main>
+        <h1>Asiakkaat</h1>
+        <h1>+ Uusi Asiakas</h1>
+
+        <form action="/asiakkaat" method="get">
+            <input type="text" name="haku" placeholder="Hae nimellä" value="{{ haku }}">
+            <button>Hae</button>
+        </form>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Nimi</th>
+                    <th>Puhelin</th>
+                    <th>Sähköposti</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for asiakas in asiakkaat %}
+                <tr>
+                    <td>{{ asiakas.nimi }}</td>
+                    <td>{{ asiakas.puhelin or "" }}</td>
+                    <td>{{ asiakas.sahkoposti or "" }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </main>
+
+</body>
+</html>
