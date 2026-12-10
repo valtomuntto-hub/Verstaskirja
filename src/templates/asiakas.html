@@ -24,7 +24,7 @@
         {% if tyot %}
             <ul>
                 {% for tyo in tyot %}
-                    <li><a href="/tyot/{{ tyo.tyo_id }}">{{ tyo.otsikko }}</a> - {{ tyo.kuvaus or "-" }}</li>
+                <li><a href="/tyot/{{ tyo.tyo_id }}">{{ tyo.kuvaus }}</a> – {{ tyo.tila }}</li>
                 {% endfor %}
             </ul>
         {% else %}

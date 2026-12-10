@@ -57,11 +57,45 @@ def uusi_asiakas():
 def asiakas(id):
     yhteys = get_db()
     asiakas = yhteys.execute(
-    "SELECT * FROM asiakkaat WHERE asiakas_id = ?", (id,)
+        "SELECT * FROM asiakkaat WHERE asiakas_id = ?", (id,)
     ).fetchone()
+    tyot = yhteys.execute(
+        "SELECT * FROM tyot WHERE asiakas_id = ?", (id,)
+    ).fetchall()
     yhteys.close()
 
     if asiakas is None:
         return "Asiakasta ei löytynyt", 404
 
+    return render_template("asiakas.html", asiakas=asiakas, tyot=tyot)
+
     return render_template("asiakas.html", asiakas=asiakas)
+@app.route("/asiakkaat/<int:id>/tyot/uusi", methods=["GET", "POST"])
+def tyo_uusi(id):
+    if request.method == "POST":
+        kuvaus = request.form["kuvaus"].strip()
+        hinta = request.form["hinta"].strip()
+        aikataulu = request.form["aikataulu"] or None
+        muistiinpanot = request.form["muistiinpanot"] or None
+
+        if kuvaus == "":
+            return render_template("tyo_uusi.html", id=id, virhe="Kuvaus on pakollinen.")
+
+        if hinta == "":
+            hinta = None
+        else:
+            try:
+                hinta = float(hinta.replace(",", "."))
+            except ValueError:
+                return render_template("tyo_uusi.html", id=id, virhe="Hinnan pitää olla luku.")
+
+        yhteys = get_db()
+        yhteys.execute(
+            "INSERT INTO tyot (asiakas_id, kuvaus, hinta, aikataulu, muistiinpanot) VALUES (?, ?, ?, ?, ?)",
+            (id, kuvaus, hinta, aikataulu, muistiinpanot),
+        )
+        yhteys.commit()
+        yhteys.close()
+        return redirect(url_for("asiakas", id=id))
+
+    return render_template("tyo_uusi.html", id=id)

@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Uusi työ</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <header>
+        <a href="/">Verstaskirja</a>
+        <a href="/asiakkaat">Asiakkaat</a>
+    </header>
+
+    <main>
+        <h1>Uusi työ</h1>
+
+        {% if virhe %}
+            <p class="virhe">{{ virhe }}</p>
+        {% endif %}
+
+        <form method="post" action="/asiakkaat/{{ id }}/tyot/uusi">
+
+            <label for="kuvaus">Huonekalun kuvaus:</label>
+            <input type="text" id="kuvaus" name="kuvaus" required>
+
+            <label for="hinta">Hinta-arvio (€):</label>
+            <input type="text" id="hinta" name="hinta">
+
+            <label for="aikataulu">Aikataulu:</label>
+            <input type="text" id="aikataulu" name="aikataulu">
+
+            <label for="muistiinpanot">Muistiinpanot:</label>
+            <textarea id="muistiinpanot" name="muistiinpanot"></textarea>
+
+            <button type="submit">Tallenna</button>
+
+        </form>
+
+        <a href="/asiakkaat/{{ id }}">Takaisin asiakkaan sivulle</a>
+    </main>
+
+</body>
+</html>
