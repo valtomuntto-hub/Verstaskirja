@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ asiakas.nimi }}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <header>
+        <a href="/">Verstaskirja</a>
+        <a href="/asiakkaat">Takaisin asiakaslistaan</a>
+    </header>
+
+    <main>
+        <h1>{{ asiakas.nimi }}</h1>
+            <p>Puhelin: {{ asiakas.puhelin or "-" }}</p>
+            <p>Sähköposti: {{ asiakas.sahkoposti or "-" }}</p>
+            <p>Asiakas ID: {{ asiakas.asiakas_id }}</p>
+
+        <a href="/asiakkaat/{{ asiakas.asiakas_id }}/tyot/uusi">+ Uusi työ</a>
+        <h2>Työt</h2>
+        {% if tyot %}
+            <ul>
+                {% for tyo in tyot %}
+                    <li><a href="/tyot/{{ tyo.tyo_id }}">{{ tyo.otsikko }}</a> - {{ tyo.kuvaus or "-" }}</li>
+                {% endfor %}
+            </ul>
+        {% else %}
+            <p>Ei töitä.</p>
+        {% endif %}
+    </main>
+
+</body>
+</html>

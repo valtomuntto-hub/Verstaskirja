@@ -52,3 +52,16 @@ def uusi_asiakas():
         return redirect(url_for("asiakkaat"))
 
     return render_template("asiakas_uusi.html")
+
+@app.route("/asiakkaat/<int:id>")
+def asiakas(id):
+    yhteys = get_db()
+    asiakas = yhteys.execute(
+    "SELECT * FROM asiakkaat WHERE asiakas_id = ?", (id,)
+    ).fetchone()
+    yhteys.close()
+
+    if asiakas is None:
+        return "Asiakasta ei löytynyt", 404
+
+    return render_template("asiakas.html", asiakas=asiakas)

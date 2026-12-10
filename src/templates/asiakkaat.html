@@ -32,7 +32,7 @@
             <tbody>
                 {% for asiakas in asiakkaat %}
                 <tr>
-                    <td>{{ asiakas.nimi }}</td>
+                    <td><a href="{{ url_for('asiakas', id=asiakas.asiakas_id) }}">{{ asiakas.nimi }}</a></td>
                     <td>{{ asiakas.puhelin or "" }}</td>
                     <td>{{ asiakas.sahkoposti or "" }}</td>
                 </tr>
