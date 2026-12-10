@@ -15,6 +15,24 @@
     <main>
         <h1>Uusi asiakas</h1>
 
+        {% if virhe %}
+            <p class="virhe">{{ virhe }}</p>
+        {% endif %}
+
+        <form method="POST" action="/asiakkaat/uusi">
+            <label for="nimi">Nimi:</label>
+            <input type="text" id="nimi" name="nimi" required>
+
+            <label for="puhelin">Puhelin:</label>
+            <input type="tel" id="puhelin" name="puhelin">
+
+            <label for="sahkoposti">Sähköposti:</label>
+            <input type="email" id="sahkoposti" name="sahkoposti">
+
+            <button type="submit">Tallenna</button>
+        </form>
+
+        <a href="/asiakkaat">Takaisin asiakaslistaan</a>
     </main>
 
 </body>

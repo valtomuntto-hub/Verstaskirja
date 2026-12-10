@@ -14,7 +14,7 @@
 
     <main>
         <h1>Asiakkaat</h1>
-        <h1>+ Uusi Asiakas</h1>
+        <h1><a href="{{ url_for('uusi_asiakas') }}">+ Uusi Asiakas</a></h1>
 
         <form action="/asiakkaat" method="get">
             <input type="text" name="haku" placeholder="Hae nimellä" value="{{ haku }}">
