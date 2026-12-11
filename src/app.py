@@ -69,7 +69,6 @@ def asiakas(id):
 
     return render_template("asiakas.html", asiakas=asiakas, tyot=tyot)
 
-    return render_template("asiakas.html", asiakas=asiakas)
 @app.route("/asiakkaat/<int:id>/tyot/uusi", methods=["GET", "POST"])
 def tyo_uusi(id):
     if request.method == "POST":
@@ -99,3 +98,53 @@ def tyo_uusi(id):
         return redirect(url_for("asiakas", id=id))
 
     return render_template("tyo_uusi.html", id=id)
+@app.route("/asiakkaat/<int:id>/tyot/<int:tyo_id>")
+def tyo(id, tyo_id):
+    yhteys = get_db()
+    tyo = yhteys.execute(
+        "select tyot.*, asiakkaat.nimi from tyot "
+        "join asiakkaat on tyot.asiakas_id = asiakkaat.asiakas_id "
+        "where tyot.tyo_id = ? and tyot.asiakas_id = ?", (tyo_id, id)
+    ).fetchone()
+    yhteys.close()
+
+    if tyo is None:
+        return "Työtä ei löytynyt", 404
+
+    return render_template("tyo.html", tyo=tyo)
+@app.route("/asiakkaat/<int:id>/tyot/<int:tyo_id>/tila", methods=["POST"])
+def tyo_tila(id, tyo_id):
+    uusi_tila = request.form.get("tila")
+    if uusi_tila not in ["arvio", "jonossa", "työn alla", "valmis", "noudettu"]:
+        return "Virheellinen tila", 400
+
+    yhteys = get_db()
+    yhteys.execute(
+        "UPDATE tyot SET tila = ? WHERE tyo_id = ? AND asiakas_id = ?",
+        (uusi_tila, tyo_id, id),
+    )
+    yhteys.commit()
+    yhteys.close()
+
+    return redirect(url_for("tyo", id=id, tyo_id=tyo_id))
+@app.route("/tyot")
+def tyot():
+    tila = request.args.get("tila", "")
+    if tila not in ["arvio", "jonossa", "työn alla", "valmis", "noudettu"]:
+        tila = ""
+
+    yhteys = get_db()
+    if tila:
+        rows = yhteys.execute(
+            "SELECT tyot.*, asiakkaat.nimi FROM tyot "
+            "JOIN asiakkaat ON tyot.asiakas_id = asiakkaat.asiakas_id "
+            "WHERE tyot.tila = ?", (tila,)
+        ).fetchall()
+    else:
+        rows = yhteys.execute(
+            "SELECT tyot.*, asiakkaat.nimi FROM tyot "
+            "JOIN asiakkaat ON tyot.asiakas_id = asiakkaat.asiakas_id"
+        ).fetchall()
+    yhteys.close()
+
+    return render_template("tyot.html", tyot=rows, tila=tila)

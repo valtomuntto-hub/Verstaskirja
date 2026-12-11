@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title></title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <header>
+        <a href="/">Verstaskirja</a>
+        <a href="/asiakkaat">Asiakkaat</a>
+    </header>
+
+    <main>
+        <h1>{{ tyo['kuvaus'] }}</h1>
+        <p>
+            <a href ="/asiakkaat/{{ tyo['asiakas_id'] }}">{{tyo.nimi}}</a></p>
+            {% if tyo.hinta is not none %} * {{ tyo['hinta'] }} € {% endif %}
+            {%if tyo.aikataulu%} *{{tyo.aikataulu}} {% endif %}
+        </p>
+        {% if tyo.muistiinpanot %}
+            <p>{{ tyo.muistiinpanot }}</p>
+        {% endif %}
+        <h2>Tila</h2>
+        {% for t in ["arvio","jonossa", "työn alla", "valmis", "noudettu"] %}
+        <form method="post" action="/asiakkaat/{{ tyo.asiakas_id }}/tyot/{{ tyo.tyo_id }}/tila">
+            <input type="hidden" name="tila" value="{{ t }}">
+            <button {% if t == tyo.tila %}disabled class = "nykyinen"{% endif %}>{{ t }}</button>
+        </form>
+        {% endfor %}
+    
+
+        
+
+    </main>
+
+</body>
+</html>

@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Työt</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <header>
+        <a href="/">Verstaskirja</a>
+        <a href="/asiakkaat">Asiakkaat</a>
+        <a href="/tyot">Työt</a>
+    </header>
+
+    <main>
+        <h1>Työt</h1>
+        <a href="/tyot">kaikki</a>
+        {% for t in ["arvio","jonossa", "työn alla", "valmis", "noudettu"] %}
+        <a href ="/tyot?tila={{ t }}">{{ t }}</a>
+        {% endfor %}
+                {% if tyot %}
+            <table>
+                <tr>
+                    <th>Kuvaus</th>
+                    <th>Asiakas</th>
+                    <th>Tila</th>
+                </tr>
+                {% for tyo in tyot %}
+                <tr>
+                    <td><a href="/asiakkaat/{{ tyo.asiakas_id }}/tyot/{{ tyo.tyo_id }}">{{ tyo.kuvaus }}</a></td>
+                    <td>{{ tyo.nimi }}</td>
+                    <td>{{ tyo.tila }}</td>
+                </tr>
+                {% endfor %}
+            </table>
+        {% else %}
+            <p>Ei töitä tässä tilassa.</p>
+        {% endif %}
+    </main>
+
+</body>
+</html>
