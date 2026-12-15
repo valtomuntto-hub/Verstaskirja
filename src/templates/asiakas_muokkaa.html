@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Muokkaa asiakasta</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <header>
+        <a href="/">Verstaskirja</a>
+        <a href="/asiakkaat">Asiakkaat</a>
+        <a href="/tyot">Työt</a>
+    </header>
+
+    <main>
+        <h1>Muokkaa asiakasta</h1>
+
+        {% if virhe %}
+            <p class="virhe">{{ virhe }}</p>
+        {% endif %}
+
+        <form method="post" action="/asiakkaat/{{ asiakas.asiakas_id }}/muokkaa">
+            <label for="nimi">Nimi:</label>
+            <input type="text" id="nimi" name="nimi" required value="{{ asiakas.nimi }}">
+
+            <label for="puhelin">Puhelin:</label>
+            <input type="tel" id="puhelin" name="puhelin" value="{{ asiakas.puhelin or '' }}">
+
+            <label for="sahkoposti">Sähköposti:</label>
+            <input type="email" id="sahkoposti" name="sahkoposti" value="{{ asiakas.sahkoposti or '' }}">
+
+            <button type="submit">Tallenna</button>
+        </form>
+
+        <a href="/asiakkaat/{{ asiakas.asiakas_id }}">Peruuta</a>
+    </main>
+
+</body>
+</html>

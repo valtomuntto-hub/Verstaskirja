@@ -14,31 +14,28 @@
         <a href="/tyot">Työt</a>
     </header>
 
-    <main>
+       <main>
         <h1>Työt</h1>
-        <a href="/tyot">kaikki</a>
-        {% for t in ["arvio","jonossa", "työn alla", "valmis", "noudettu"] %}
-        <a href ="/tyot?tila={{ t }}">{{ t }}</a>
-        {% endfor %}
-                {% if tyot %}
-            <table>
-                <tr>
-                    <th>Kuvaus</th>
-                    <th>Asiakas</th>
-                    <th>Tila</th>
-                </tr>
-                {% for tyo in tyot %}
-                <tr>
-                    <td><a href="/asiakkaat/{{ tyo.asiakas_id }}/tyot/{{ tyo.tyo_id }}">{{ tyo.kuvaus }}</a></td>
-                    <td>{{ tyo.nimi }}</td>
-                    <td>{{ tyo.tila }}</td>
-                </tr>
-                {% endfor %}
-            </table>
-        {% else %}
-            <p>Ei töitä tässä tilassa.</p>
-        {% endif %}
-    </main>
 
+        <div class="tilat">
+            <a href="/tyot" {% if not tila %}class="valittu"{% endif %}>kaikki</a>
+            {% for t in ["arvio", "jonossa", "työn alla", "valmis", "noudettu"] %}
+                <a href="/tyot?tila={{ t }}" {% if t == tila %}class="valittu"{% endif %}>{{ t }}</a>
+            {% endfor %}
+        </div>
+
+        <ul class="lista">
+            {% for tyo in tyot %}
+                <li>
+                    <a href="/asiakkaat/{{ tyo.asiakas_id }}/tyot/{{ tyo.tyo_id }}">
+                        <strong>{{ tyo.kuvaus }}</strong><br>
+                        {{ tyo.nimi }} <span class="tila">{{ tyo.tila }}</span>
+                    </a>
+                </li>
+            {% else %}
+                <li>Ei töitä tässä tilassa.</li>
+            {% endfor %}
+        </ul>
+    </main>
 </body>
 </html>

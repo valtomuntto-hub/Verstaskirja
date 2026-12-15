@@ -148,3 +148,42 @@ def tyot():
     yhteys.close()
 
     return render_template("tyot.html", tyot=rows, tila=tila)
+@app.route("/asiakkaat/<int:id>/tyot/<int:tyo_id>/poista", methods=["POST"])
+def tyo_poista(id, tyo_id):
+    yhteys = get_db()
+    yhteys.execute(
+        "DELETE FROM tyot WHERE tyo_id = ? AND asiakas_id = ?", (tyo_id, id)
+    )
+    yhteys.commit()
+    yhteys.close()
+    return redirect(url_for("asiakas", id=id))
+@app.route("/asiakkaat/<int:id>/muokkaa", methods=["GET", "POST"])
+def asiakas_muokkaa(id):
+    yhteys = get_db()
+    asiakas = yhteys.execute(
+        "SELECT * FROM asiakkaat WHERE asiakas_id = ?", (id,)
+    ).fetchone()
+
+    if asiakas is None:
+        yhteys.close()
+        return "Asiakasta ei löytynyt", 404
+
+    if request.method == "POST":
+        nimi = request.form["nimi"].strip()
+        puhelin = request.form["puhelin"] or None
+        sahkoposti = request.form["sahkoposti"] or None
+
+        if nimi == "":
+            yhteys.close()
+            return render_template("asiakas_muokkaa.html", asiakas=asiakas, virhe="Nimi on pakollinen kenttä.")
+
+        yhteys.execute(
+            "UPDATE asiakkaat SET nimi = ?, puhelin = ?, sahkoposti = ? WHERE asiakas_id = ?",
+            (nimi, puhelin, sahkoposti, id),
+        )
+        yhteys.commit()
+        yhteys.close()
+        return redirect(url_for("asiakas", id=id))
+
+    yhteys.close()
+    return render_template("asiakas_muokkaa.html", asiakas=asiakas)

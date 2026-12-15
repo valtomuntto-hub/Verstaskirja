@@ -12,7 +12,6 @@
         <a href="/">Verstaskirja</a>
         <a href="/asiakkaat">Asiakkaat</a>
         <a href="/tyot">Työt</a>
-
     </header>
 
     <main>
@@ -25,13 +24,13 @@
         <form method="post" action="/asiakkaat/{{ id }}/tyot/uusi">
 
             <label for="kuvaus">Huonekalun kuvaus:</label>
-            <input type="text" id="kuvaus" name="kuvaus" required>
+            <input type="text" id="kuvaus" name="kuvaus" required placeholder="Esim. nojatuoli, verhoilu">
 
             <label for="hinta">Hinta-arvio (€):</label>
-            <input type="text" id="hinta" name="hinta">
+            <input type="text" id="hinta" name="hinta" placeholder="Esim. 250,00">
 
             <label for="aikataulu">Aikataulu:</label>
-            <input type="text" id="aikataulu" name="aikataulu">
+            <input type="text" id="aikataulu" name="aikataulu" placeholder="Esim. viikko 51">
 
             <label for="muistiinpanot">Muistiinpanot:</label>
             <textarea id="muistiinpanot" name="muistiinpanot"></textarea>

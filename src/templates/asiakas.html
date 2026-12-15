@@ -10,29 +10,30 @@
 
     <header>
         <a href="/">Verstaskirja</a>
-        <a href="/asiakkaat">Takaisin asiakaslistaan</a>
+        <a href="/asiakkaat">Asiakkaat</a>
         <a href="/tyot">Työt</a>
-
     </header>
 
-    <main>
+        <main>
         <h1>{{ asiakas.nimi }}</h1>
-            <p>Puhelin: {{ asiakas.puhelin or "-" }}</p>
-            <p>Sähköposti: {{ asiakas.sahkoposti or "-" }}</p>
-            <p>Asiakas ID: {{ asiakas.asiakas_id }}</p>
+        <p>Puhelin: {{ asiakas.puhelin or "-" }}</p>
+        <p>Sähköposti: {{ asiakas.sahkoposti or "-" }}</p>
 
-        <a href="/asiakkaat/{{ asiakas.asiakas_id }}/tyot/uusi">+ Uusi työ</a>
+        <a href="/asiakkaat/{{ asiakas.asiakas_id }}/tyot/uusi" class="painike">+ Uusi työ</a>
+        <a href="/asiakkaat/{{ asiakas.asiakas_id }}/muokkaa" class="painike toissijainen">Muokkaa asiakasta</a>
         <h2>Työt</h2>
-        {% if tyot %}
-            <ul>
-                {% for tyo in tyot %}
-                <li><a href ="/asiakkaat/{{tyo.asiakas_id}}/tyot/{{tyo.tyo_id}}">{{ tyo.kuvaus }}</a> – {{ tyo.tila }}</li>
-                {% endfor %}
-            </ul>
-        {% else %}
-            <p>Ei töitä.</p>
-        {% endif %}
+        <ul class="lista">
+            {% for tyo in tyot %}
+                <li>
+                    <a href="/asiakkaat/{{ tyo.asiakas_id }}/tyot/{{ tyo.tyo_id }}">
+                        <strong>{{ tyo.kuvaus }}</strong><br>
+                        Tila: {{ tyo.tila }}
+                    </a>
+                </li>
+            {% else %}
+                <li>Ei töitä vielä.</li>
+            {% endfor %}
+        </ul>
     </main>
-
 </body>
 </html>

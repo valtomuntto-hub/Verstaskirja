@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Verstaskirja</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <header>
+        <a href="/">Verstaskirja</a>
+        <a href="/tyot">Työt</a>
+        <a href="/asiakkaat">Asiakkaat</a>
+    </header>
+
+    <main class="etusivu">
+        <svg class="logo" viewBox="0 0 100 100" aria-hidden="true">
+            <g stroke="#2f3a45" stroke-width="12" stroke-linecap="round">
+                <line x1="25" y1="25" x2="80" y2="80"/>
+                <line x1="75" y1="25" x2="20" y2="80"/>
+            </g>
+            <circle cx="22" cy="22" r="15" fill="#2f3a45"/>
+            <circle cx="78" cy="22" r="15" fill="#2f3a45"/>
+            <rect x="15" y="5" width="14" height="16" fill="#f5f5f5"/>
+            <rect x="71" y="5" width="14" height="16" fill="#f5f5f5"/>
+            <circle cx="20" cy="80" r="4" fill="#f5f5f5"/>
+        </svg>
+
+        <h1>Verstaskirja</h1>
+        <p class="alaotsikko">Hallinnoi asiakkaita ja työtehtäviä helposti ja nopeasti.</p>
+
+        <a href="/asiakkaat" class="painike">
+            <svg class="ikoni" viewBox="0 0 24 24" aria-hidden="true">
+                <circle cx="9" cy="7" r="4" fill="white"/>
+                <circle cx="17" cy="8" r="3" fill="white"/>
+                <path d="M1 21c0-4 4-7 8-7s8 3 8 7z" fill="white"/>
+                <path d="M15 14c4 0 8 2 8 6h-5c0-2-1-4-3-6z" fill="white"/>
+            </svg>
+            Asiakkaat
+        </a>
+
+        <a href="/tyot" class="painike">
+            <svg class="ikoni" viewBox="0 0 24 24" aria-hidden="true">
+                <rect x="2" y="7" width="20" height="14" rx="2" fill="white"/>
+                <path d="M8 7V4h8v3" stroke="white" stroke-width="2" fill="none"/>
+                <rect x="2" y="12" width="20" height="2" fill="#2e7d4f"/>
+            </svg>
+            Työt
+        </a>
+
+        <hr>
+
+        <div class="info">
+            <span class="info-merkki">i</span>
+            <div>
+                <strong>Tervetuloa Verstaskirjaan!</strong><br>
+                Valitse haluamasi toiminto yllä olevista painikkeista.
+            </div>
+        </div>
+    </main>
+
+</body>
+</html>
