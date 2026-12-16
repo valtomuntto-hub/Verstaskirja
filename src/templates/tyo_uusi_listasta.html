@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Uusi työ</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <header>
+        <a href="/">Verstaskirja</a>
+        <a href="/asiakkaat">Asiakkaat</a>
+        <a href="/tyot">Työt</a>
+    </header>
+
+    <main>
+        <h1>Uusi työ</h1>
+
+        {% if virhe %}
+            <p class="virhe">{{ virhe }}</p>
+        {% endif %}
+
+        <form method="post" action="/tyot/uusi">
+            <label for="asiakas_id">Asiakas:</label>
+            <select id="asiakas_id" name="asiakas_id" required>
+                <option value="">Valitse asiakas</option>
+                {% for a in asiakkaat %}
+                    <option value="{{ a.asiakas_id }}">{{ a.nimi }}</option>
+                {% endfor %}
+            </select>
+
+            <label for="kuvaus">Huonekalun kuvaus:</label>
+            <input type="text" id="kuvaus" name="kuvaus" required placeholder="Esim. nojatuoli, verhoilu">
+
+            <label for="hinta">Hinta-arvio (€):</label>
+            <input type="text" id="hinta" name="hinta" placeholder="Esim. 250,00">
+
+            <label for="aikataulu">Aikataulu:</label>
+            <input type="text" id="aikataulu" name="aikataulu" placeholder="Esim. viikko 51">
+
+            <label for="muistiinpanot">Muistiinpanot:</label>
+            <textarea id="muistiinpanot" name="muistiinpanot"></textarea>
+
+            <button type="submit">Tallenna</button>
+        </form>
+
+        <a href="/tyot">Takaisin työlistaan</a>
+    </main>
+
+</body>
+</html>

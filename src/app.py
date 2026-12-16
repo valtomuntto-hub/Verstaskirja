@@ -187,3 +187,50 @@ def asiakas_muokkaa(id):
 
     yhteys.close()
     return render_template("asiakas_muokkaa.html", asiakas=asiakas)
+@app.route("/tyot/uusi", methods=["GET", "POST"])
+def tyo_uusi_listasta():
+    yhteys = get_db()
+    asiakkaat = yhteys.execute(
+        "SELECT asiakas_id, nimi FROM asiakkaat ORDER BY nimi"
+    ).fetchall()
+
+    if request.method == "POST":
+        asiakas_id = request.form.get("asiakas_id", "")
+        kuvaus = request.form["kuvaus"].strip()
+        hinta = request.form["hinta"].strip()
+        aikataulu = request.form["aikataulu"] or None
+        muistiinpanot = request.form["muistiinpanot"] or None
+
+        # tarkistetaan, että valittu asiakas on olemassa
+        asiakas = None
+        if asiakas_id.isdigit():
+            asiakas = yhteys.execute(
+                "SELECT asiakas_id FROM asiakkaat WHERE asiakas_id = ?", (int(asiakas_id),)
+            ).fetchone()
+        if asiakas is None:
+            yhteys.close()
+            return render_template("tyo_uusi_listasta.html", asiakkaat=asiakkaat, virhe="Valitse asiakas.")
+
+        if kuvaus == "":
+            yhteys.close()
+            return render_template("tyo_uusi_listasta.html", asiakkaat=asiakkaat, virhe="Kuvaus on pakollinen.")
+
+        if hinta == "":
+            hinta = None
+        else:
+            try:
+                hinta = float(hinta.replace(",", "."))
+            except ValueError:
+                yhteys.close()
+                return render_template("tyo_uusi_listasta.html", asiakkaat=asiakkaat, virhe="Hinnan pitää olla luku.")
+
+        yhteys.execute(
+            "INSERT INTO tyot (asiakas_id, kuvaus, hinta, aikataulu, muistiinpanot) VALUES (?, ?, ?, ?, ?)",
+            (asiakas["asiakas_id"], kuvaus, hinta, aikataulu, muistiinpanot),
+        )
+        yhteys.commit()
+        yhteys.close()
+        return redirect(url_for("tyot"))
+
+    yhteys.close()
+    return render_template("tyo_uusi_listasta.html", asiakkaat=asiakkaat)
