@@ -12,7 +12,7 @@ create table tyot (
     hinta real,
     aikataulu text,
     muistiinpanot text,
-    tila text not null default "arvio"
+    tila text not null default 'arvio'
 check (tila in ('arvio', 'jonossa', 'työn alla', 'valmis', 'noudettu'))
 );
 
