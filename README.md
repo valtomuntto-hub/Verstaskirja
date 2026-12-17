@@ -85,4 +85,6 @@ Käyttöliittymän luonnos: docs/kuvat/puhelinnakyma.png
 Käytin Claudea (Anthropic):
 - suunnitteluvaiheessa
 - puhelinnäkymän luonnoksessa
-- dokumentaation kirjoittamisessa ja muotoilussa
+- etusivun ulkoasun (CSS) tekemisessä
+- app.py:n reitityksen ymmärtämisessä
+- README:n ja teknisen kuvauksen kirjoittamisessa ja muotoilussa
