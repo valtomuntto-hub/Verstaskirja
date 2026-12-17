@@ -1,0 +1,2 @@
+# Tietokanta luodaan komennolla: python src/init_db.py
+*.db
